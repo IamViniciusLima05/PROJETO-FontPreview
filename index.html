@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FontPreview | Teste de fontes</title>
+  <meta name="description" content="Digite um texto e veja como ele fica em dezenas de fontes do Google Fonts, ajuste tamanho e peso, compare pares de fontes e copie o código.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="barra">
+    <h1 class="marca">Aa <span>FontPreview</span></h1>
+    <input class="texto" id="texto" value="" placeholder="Digite algo para testar…" aria-label="Texto de teste" maxlength="200">
+    <div class="ajustes">
+      <label>Tamanho <input type="range" id="tam" min="12" max="120" value="40"><output id="tam-v">40px</output></label>
+      <label>Peso <select id="peso"><option value="300">Light 300</option><option value="400" selected>Regular 400</option><option value="500">Medium 500</option><option value="600">Semibold 600</option><option value="700">Bold 700</option><option value="800">Extra 800</option></select></label>
+      <label class="chk"><input type="checkbox" id="italico"> Itálico</label>
+      <div class="tema" role="group" aria-label="Tema">
+        <button data-tema="claro" aria-pressed="true" aria-label="Fundo claro">☀️</button>
+        <button data-tema="escuro" aria-pressed="false" aria-label="Fundo escuro">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="filtros" aria-label="Filtros">
+    <div class="cats" id="cats"></div>
+    <input type="search" id="busca" placeholder="Buscar fonte…" aria-label="Buscar fonte">
+    <select id="amostra" aria-label="Texto de exemplo">
+      <option value="">Textos prontos…</option>
+      <option>A rápida raposa marrom pula sobre o cão preguiçoso.</option>
+      <option>Café, pão de queijo & açaí — 1234567890</option>
+      <option>ABCDEFGHIJKLMNOPQRSTUVWXYZ</option>
+      <option>abcdefghijklmnopqrstuvwxyz</option>
+      <option>Promoção de verão: até 50% OFF</option>
+    </select>
+  </nav>
+
+  <main>
+    <section class="par" id="par" hidden aria-label="Combinação de fontes">
+      <header><h2>Combinação</h2><button class="link" id="fechar-par">Fechar</button></header>
+      <div class="par__prev" id="par-prev"></div>
+      <div class="par__cod"><pre id="par-css"></pre><button class="btn" id="copiar-par">Copiar código</button></div>
+    </section>
+    <ul class="lista" id="lista"></ul>
+    <p class="nada" id="nada" hidden>Nenhuma fonte encontrada.</p>
+  </main>
+
+  <dialog class="dlg" id="dlg" aria-labelledby="dlg-nome">
+    <form method="dialog">
+      <header class="dlg__topo"><div><h2 id="dlg-nome">Fonte</h2><p id="dlg-cat"></p></div><button class="x" value="fechar" aria-label="Fechar">✕</button></header>
+      <div class="dlg__amostra" id="dlg-amostra"></div>
+      <div class="pesos" id="dlg-pesos"></div>
+      <h3>Para usar no seu site</h3>
+      <pre id="dlg-html"></pre>
+      <pre id="dlg-css"></pre>
+      <div class="dlg__acoes">
+        <button type="button" class="btn ghost" id="copiar-html">Copiar &lt;link&gt;</button>
+        <button type="button" class="btn ghost" id="copiar-css">Copiar CSS</button>
+        <button type="button" class="btn" id="usar-par">Combinar com outra fonte</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
